@@ -22,3 +22,6 @@ Hellen selected V01 for refinement. The V04 hero is now the default in the desig
 - Exactly nine distinct, valid Sudoku clue values are selectable; the active selection displays the discipline and an explicit link to its full section. The remaining 72 cells do not act as controls.
 - The headline is correctly emphasized on “Sudoku” in English and Spanish.
 - No new third-party dependencies, no new personal data, no production deployment. Hero approval and browser-based QA remain pending.
+
+## Public preview — selected design only
+The public GitHub Pages source shows only the approved V04 editorial direction. The Design Studio toolbar, version switcher, replay control, and alternate prototype markup and initialization are removed. V01–V03 are preserved in earlier Git commits, not exposed to visitors. Future edits will refine the single public-facing portfolio. The bilingual welcome and first-visit intro remain available.
