@@ -37,17 +37,13 @@ for(let i=0;i<81;i++){
   if(clue){
     el.type='button';el.dataset.object=n;el.dataset.refined=n;el.textContent=n+1;
     el.setAttribute('aria-pressed',String(n===refinedSelection));
-    el.addEventListener('click',()=>{refinedSelection=n;renderRefinedSelection()});
+    el.addEventListener('click',()=>{refinedSelection=n;renderRefinedSelection();goDiscipline(n)});
   }else{el.setAttribute('aria-hidden','true')}
   $('#refined-grid').append(el);
 }
 function renderRefinedSelection(){
-  $('#refined-instruction').textContent=lang==='es'?'Elige un número para descubrir una disciplina':'Choose a number to discover a discipline';
-  $('#refined-selection').textContent=pad(refinedSelection)+' / '+getName(refinedSelection);
-  $('#refined-discover').textContent=lang==='es'?'Explorar disciplina ↗':'Explore discipline ↗';
   $$('[data-refined]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.refined===refinedSelection)));
 }
-$('#refined-discover').addEventListener('click',e=>{e.preventDefault();goDiscipline(refinedSelection)});
 function goDiscipline(i){selected=i;renderDiscipline();location.hash='disciplines';$('#discipline-detail').setAttribute('tabindex','-1');$('#discipline-detail').focus({preventScroll:true})}
 function renderDiscipline(){const grid=$('#discipline-grid'),detail=$('#discipline-detail');const previous=grid.querySelector(':focus')?.dataset.index;grid.replaceChildren();disciplines.forEach((d,i)=>{const b=document.createElement('button');b.dataset.index=i;b.setAttribute('aria-pressed',String(selected===i));b.innerHTML='<span class="num">'+pad(i)+'</span><span class="name">'+getName(i)+'</span>';b.onclick=()=>{selected=i;renderDiscipline()};grid.append(b)});if(previous!==undefined)grid.querySelector('[data-index="'+previous+'"]')?.focus();const d=disciplines[selected];detail.innerHTML='<div class="detail-num">'+pad(selected)+'</div><h3>'+getName(selected)+'</h3><p>'+d[lang==='en'?2:3]+'</p><div class="tools"><strong>'+T[lang].tools+'</strong><br>'+d[4]+'</div>'}
 function renderConnections(){const grid=$('#connection-options'),result=$('#connection-result');const previous=grid.querySelector(':focus')?.dataset.index;grid.replaceChildren();disciplines.forEach((d,i)=>{const b=document.createElement('button');b.dataset.index=i;b.setAttribute('aria-pressed',String(matched.includes(i)));b.innerHTML='<b>'+pad(i)+'</b><small>'+getName(i)+'</small>';b.onclick=()=>{matched=matched.includes(i)?matched.filter(x=>x!==i):matched.length===2?[matched[1],i]:[...matched,i];renderConnections()};grid.append(b)});if(previous!==undefined)grid.querySelector('[data-index="'+previous+'"]')?.focus();const label=matched.map(getName).join(' + ');const idx=pairs.findIndex(p=>matched.length===2&&p.every(x=>matched.includes(x)));result.innerHTML='<p>'+label+'</p><strong>'+(idx>=0?(lang==='en'?pairsEn:pairsEs)[idx]:matched.length===1?T[lang].one:T[lang].select)+'</strong>'+(idx>=0?'<p>'+T[lang].concept+'</p>':'')+'<button id="reset-connections">'+T[lang].reset+'</button>';$('#reset-connections').onclick=()=>{matched=[];renderConnections();grid.querySelector('button').focus()}}
