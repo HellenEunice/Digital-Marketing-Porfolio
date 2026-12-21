@@ -9,14 +9,15 @@
 <link rel="stylesheet" href="style.css">
 <script defer src="app.js"></script>
 </head>
-<body data-version="v01">
+<body data-version="v04">
 <a class="skip" href="#main">Skip to content</a>
 <div class="studio" aria-label="Design Studio">
   <span class="studio-brand">DESIGN STUDIO <span> / PROTOTYPES</span></span>
   <div class="versions" role="group" aria-label="Choose design">
-    <button data-version="v01" aria-pressed="true"><b>01</b><span> Editorial</span></button>
+    <button data-version="v01" aria-pressed="false"><b>01</b><span> Editorial</span></button>
     <button data-version="v02" aria-pressed="false"><b>02</b><span> Cabinet</span></button>
     <button data-version="v03" aria-pressed="false"><b>03</b><span> Connected</span></button>
+    <button data-version="v04" aria-pressed="true"><b>04</b><span> Editorial Refined</span></button>
   </div>
   <button id="replay" class="studio-replay" type="button" aria-label="Replay introduction">↻ <span>Intro</span></button>
 </div>
@@ -55,6 +56,27 @@
      <div class="connected-art">
        <div class="connected-board"><div class="connected-photo"><img src="assets/hellen.webp" width="1254" height="1254" alt="Hellen Eunice Lanza"><div class="connected-grid" aria-hidden="true"></div></div><div id="connected-cells" class="connected-cells" aria-label="Select a discipline"></div></div>
        <div class="connection-caption"><span data-i="connectCaption">Everything is connected.</span><span>01 — 09</span></div>
+     </div>
+     <div class="refined-art">
+       <div class="refined-stage">
+         <div class="paper-disc" aria-hidden="true"></div>
+         <div class="paper-stripe" aria-hidden="true"></div>
+         <div class="paper-grid-sheet" aria-hidden="true"></div>
+         <div class="collage-object chess-object" aria-hidden="true"><span></span></div>
+         <div class="collage-object calculator-object" aria-hidden="true"><span></span></div>
+         <div class="refined-photo">
+           <img src="assets/hellen.webp" alt="Hellen Eunice Lanza, portrait in black and white" width="1254" height="1254">
+           <div id="refined-grid" class="refined-grid" role="group" aria-label="Select one of the nine disciplines"></div>
+         </div>
+         <div class="refined-sticker s-strategy"><span class="sticker-dot" aria-hidden="true"></span><span data-i="strategy">Strategy</span></div>
+         <div class="refined-sticker s-creativity"><span class="sticker-dot" aria-hidden="true"></span><span data-i="creativity">Creativity</span></div>
+         <div class="refined-sticker s-data"><span class="sticker-dot" aria-hidden="true"></span><span data-i="data">Data</span></div>
+         <div class="refined-sticker s-technology"><span class="sticker-dot" aria-hidden="true"></span><span data-i="technology">Technology</span></div>
+       </div>
+       <div class="refined-inspector">
+         <div class="refined-inspector-copy"><p id="refined-instruction"></p><div id="refined-selection" aria-live="polite"></div></div>
+         <a id="refined-discover" href="#disciplines"></a>
+       </div>
      </div>
      <div class="art-footer"><span>9 NUMBERS · 9 DISCIPLINES</span><span>81 SQUARES · ONE MIND</span></div>
    </div>

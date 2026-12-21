@@ -18,16 +18,38 @@ const disciplines=[
 const pairsEn=["Brand Strategy","Strategic Communications","Data-driven Strategy","Media Strategy","Customer Strategy","Growth Strategy","Marketing Operations","AI Strategy","Brand Storytelling","Data-informed Creativity","Performance Creative","Personalized Brand Experiences","Creative Experimentation","Creative Workflows","AI-assisted Creative","Content Intelligence","Content-led Acquisition","Lifecycle Content","Content-led Growth","Content Automation","AI-assisted Storytelling","Performance Analytics","Customer Intelligence","Experimentation Analytics","Intelligent Reporting","Predictive Insights","Retention-led Acquisition","Acquisition & Optimization","Campaign Automation","AI-assisted Advertising","Retention Optimization","Lifecycle Automation","Intelligent Personalization","Experiment Automation","AI-assisted Experimentation","Intelligent Workflows"];
 const pairsEs=["Estrategia de marca","Comunicación estratégica","Estrategia basada en datos","Estrategia de medios","Estrategia de clientes","Estrategia de crecimiento","Operaciones de marketing","Estrategia de IA","Narrativa de marca","Creatividad basada en datos","Creatividad de rendimiento","Experiencias de marca personalizadas","Experimentación creativa","Flujos creativos","Creatividad asistida por IA","Inteligencia de contenidos","Captación mediante contenidos","Contenido de ciclo de vida","Crecimiento mediante contenido","Automatización de contenidos","Narrativa asistida por IA","Analítica de rendimiento","Inteligencia de clientes","Analítica de experimentos","Informes inteligentes","Información predictiva","Captación basada en retención","Captación y optimización","Automatización de campañas","Publicidad asistida por IA","Optimización de retención","Automatización del ciclo de vida","Personalización inteligente","Automatización de experimentos","Experimentación asistida por IA","Flujos inteligentes"];
 const pairs=disciplines.flatMap((_,i)=>disciplines.slice(i+1).map((_,j)=>[i,i+j+1]));
-let lang='en', selected=0, matched=[3,7], introTimer;
+let lang='en', selected=0, matched=[3,7], introTimer, refinedSelection=0;
 const readPref=key=>{try{return localStorage.getItem(key)}catch{return null}};
 const setPref=(key,val)=>{try{localStorage.setItem(key,val)}catch{}};
 const getName=i=>disciplines[i][lang==='en'?0:1];
 const pad=i=>String(i+1).padStart(2,'0');
-function setLanguage(l){lang=l==='es'?'es':'en';document.documentElement.lang=lang;setPref('sudoku-language',lang);$$('[data-i]').forEach(node=>{const val=T[lang][node.dataset.i];if(val!==undefined)node.innerHTML=val});$$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));renderDiscipline();renderConnections();$$('[data-object]').forEach(b=>{b.title=getName(+b.dataset.object);b.setAttribute('aria-label',getName(+b.dataset.object))});$('#menu-button').textContent=lang==='es'?'Menú':'Menu';document.title='The Sudoku Mind — Hellen Eunice Lanza'}
-function changeVersion(v){if(!['v01','v02','v03'].includes(v))return;document.body.dataset.version=v;$$('.versions button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.version===v)));setPref('sudoku-version',v);const url=new URL(location.href);url.searchParams.set('design',v);history.replaceState(null,'',url);window.scrollTo({top:0,behavior:'instant'})}
+function setLanguage(l){lang=l==='es'?'es':'en';document.documentElement.lang=lang;setPref('sudoku-language',lang);$$('[data-i]').forEach(node=>{const val=T[lang][node.dataset.i];if(val!==undefined)node.innerHTML=val});$$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));renderDiscipline();renderConnections();renderRefinedSelection();$$('[data-object]').forEach(b=>{b.title=getName(+b.dataset.object);b.setAttribute('aria-label',getName(+b.dataset.object))});$('#menu-button').textContent=lang==='es'?'Menú':'Menu';document.title='The Sudoku Mind — Hellen Eunice Lanza'}
+function changeVersion(v){if(!['v01','v02','v03','v04'].includes(v))return;document.body.dataset.version=v;$$('.versions button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.version===v)));setPref('sudoku-version',v);const url=new URL(location.href);url.searchParams.set('design',v);try{history.replaceState(null,'',url)}catch{}window.scrollTo({top:0,behavior:'instant'})}
 function value(i){const row=Math.floor(i/9),col=i%9;return (row*3+Math.floor(row/3)+col)%9+1}
 const numbers={0:"tile-yellow",5:"tile-ink",8:"tile-blue",10:"tile-blue",16:"tile-yellow",18:"tile-ink",26:"tile-blue",27:"tile-yellow",44:"tile-ink",45:"tile-blue",54:"tile-blue",62:"tile-yellow",72:"tile-yellow",75:"tile-blue",80:"tile-ink"};
 for(let i=0;i<81;i++){const tile=document.createElement('i');if(numbers[i]){tile.className=numbers[i];tile.textContent=value(i)}$('#hero-grid').append(tile);$('.connected-grid').append(document.createElement('i'));const el=document.createElement('i');el.textContent=value(i);el.style.setProperty('--n',i);$('#intro-board').append(el)}
+// The nine clue cells are all distinct values from the same valid Sudoku grid.
+// Their original row/column coordinates are kept; none is a decorative false clue.
+const refinedClues=new Set([0,3,8,17,18,63,71,74,80]);
+for(let i=0;i<81;i++){
+  const n=value(i)-1;
+  const clue=refinedClues.has(i);
+  const el=document.createElement(clue?'button':'span');
+  el.className='refined-cell'+(clue?' refined-clue clue-'+n:'');
+  if(clue){
+    el.type='button';el.dataset.object=n;el.dataset.refined=n;el.textContent=n+1;
+    el.setAttribute('aria-pressed',String(n===refinedSelection));
+    el.addEventListener('click',()=>{refinedSelection=n;renderRefinedSelection()});
+  }else{el.setAttribute('aria-hidden','true')}
+  $('#refined-grid').append(el);
+}
+function renderRefinedSelection(){
+  $('#refined-instruction').textContent=lang==='es'?'Elige un número para descubrir una disciplina':'Choose a number to discover a discipline';
+  $('#refined-selection').textContent=pad(refinedSelection)+' / '+getName(refinedSelection);
+  $('#refined-discover').textContent=lang==='es'?'Explorar disciplina ↗':'Explore discipline ↗';
+  $$('[data-refined]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.refined===refinedSelection)));
+}
+$('#refined-discover').addEventListener('click',e=>{e.preventDefault();goDiscipline(refinedSelection)});
 const cropPos=["40% 40%","60% 41%","83% 42%","36% 60%","59% 60%","84% 61%","35% 83%","59% 83%","84% 83%"];
 function goDiscipline(i){selected=i;renderDiscipline();location.hash='disciplines';$('#discipline-detail').setAttribute('tabindex','-1');$('#discipline-detail').focus({preventScroll:true})}
 for(let i=0;i<9;i++){const b=document.createElement('button');b.className='object-button';b.dataset.object=i;b.innerHTML='<span class="object-image" aria-hidden="true" style="background-size:590% auto;background-position:'+cropPos[i]+'"></span><span class="object-num">'+(i+1)+'</span>';b.addEventListener('click',()=>goDiscipline(i));$('#cabinet-board').append(b);const c=document.createElement('button');c.dataset.object=i;c.textContent=i+1;c.addEventListener('click',()=>goDiscipline(i));$('#connected-cells').append(c)}
@@ -37,4 +59,4 @@ function stopIntro(){clearTimeout(introTimer);if($('#intro').open)$('#intro').cl
 function playIntro(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;stopIntro();$('#intro').showModal();introTimer=setTimeout(stopIntro,2400)}
 $$('.versions button').forEach(b=>b.onclick=()=>changeVersion(b.dataset.version));$$('[data-lang]').forEach(b=>b.onclick=()=>setLanguage(b.dataset.lang));$$('[data-choose]').forEach(b=>b.onclick=()=>{setLanguage(b.dataset.choose);$('#welcome').close();playIntro()});$('#replay').onclick=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches){$('#intro').showModal()}else playIntro()};$('#skip-intro').onclick=stopIntro;$('#intro').addEventListener('cancel',stopIntro);
 $('#menu-button').onclick=()=>{const nav=$('#navigation');nav.classList.toggle('open');$('#menu-button').setAttribute('aria-expanded',String(nav.classList.contains('open')))};$$('#navigation a').forEach(a=>a.onclick=()=>{$('#navigation').classList.remove('open');$('#menu-button').setAttribute('aria-expanded','false')});
-const previousLanguage=readPref('sudoku-language');setLanguage(previousLanguage||'en');const requestedDesign=new URL(location.href).searchParams.get('design');changeVersion(requestedDesign||readPref('sudoku-version')||'v01');if(!previousLanguage){$('#welcome').showModal();$('#welcome').addEventListener('cancel',()=>setLanguage('en'))}
+const previousLanguage=readPref('sudoku-language');setLanguage(previousLanguage||'en');const requestedDesign=new URL(location.href).searchParams.get('design');changeVersion(requestedDesign||'v04');if(!previousLanguage){$('#welcome').showModal();$('#welcome').addEventListener('cancel',()=>setLanguage('en'))}

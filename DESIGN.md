@@ -14,3 +14,11 @@ Three comparable visual prototypes; this is not the final portfolio. Built in pl
 - Technical SEO: prototype noindex; separate localized URLs, metadata and accessibility audit to be completed after design approval.
 ## Review
 Open index.html locally or serve the folder with a static server. Use Design Studio to compare prototypes. GitHub Pages deployment is not enabled by these files. Do not merge/publish without approval.
+
+## V04 — Editorial Mind Refined
+Hellen selected V01 for refinement. The V04 hero is now the default in the design studio. The other three designs remain available in the version switcher. The refinement is deliberately limited to the main hero and its navigation/typographic treatment; the remaining landing sections are not redesigned or final.
+- Distinctive print-inspired typography: Oswald Bold and DM Mono Regular, sourced from local licensed fonts. Each SIL Open Font License is included in assets/fonts.
+- Color palette unchanged. Layered paper shapes, real black-and-white portrait, 9×9 grid, two temporary photographic cut-outs from the user-supplied reference.
+- Exactly nine distinct, valid Sudoku clue values are selectable; the active selection displays the discipline and an explicit link to its full section. The remaining 72 cells do not act as controls.
+- The headline is correctly emphasized on “Sudoku” in English and Spanish.
+- No new third-party dependencies, no new personal data, no production deployment. Hero approval and browser-based QA remain pending.
