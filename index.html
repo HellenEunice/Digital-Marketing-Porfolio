@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sudoku Mind — Hellen Eunice Lanza</title>
+<meta name="description" content="Hellen Eunice Lanza, Digital Marketing Specialist. Nine disciplines, one mind.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body data-version="v01">
+<a class="skip" href="#main">Skip to content</a>
+<div class="studio" aria-label="Design Studio">
+  <span class="studio-brand">DESIGN STUDIO <span> / PROTOTYPES</span></span>
+  <div class="versions" role="group" aria-label="Choose design">
+    <button data-version="v01" aria-pressed="true"><b>01</b><span> Editorial</span></button>
+    <button data-version="v02" aria-pressed="false"><b>02</b><span> Cabinet</span></button>
+    <button data-version="v03" aria-pressed="false"><b>03</b><span> Connected</span></button>
+  </div>
+  <button id="replay" class="studio-replay" type="button" aria-label="Replay introduction">↻ <span>Intro</span></button>
+</div>
+<header class="site-header">
+   <a class="wordmark" href="#main" aria-label="The Sudoku Mind, home">THE<br>SUDOKU<br>MIND<span class="mark" aria-hidden="true">▦</span></a>
+   <button id="menu-button" class="menu-button" aria-expanded="false" aria-controls="navigation">Menu</button>
+   <nav id="navigation" aria-label="Main navigation">
+    <a href="#about" data-i="about">About</a><a href="#disciplines" data-i="disciplines">Disciplines</a><a href="#work" data-i="projects">Projects</a><a href="#journey" data-i="experience">Experience</a><a href="#contact" data-i="contact">Contact</a>
+   </nav>
+   <div class="lang-group" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="es" aria-pressed="false">ES</button></div>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="headline">
+   <div class="hero-copy">
+     <p class="roleline" data-i="portfolio">PERSONAL PORTFOLIO / DIGITAL MARKETING</p>
+     <h1 id="headline"><span data-i="h1a">I am a</span><span class="sudoku-word" data-i="h1b">Sudoku</span><span data-i="h1c">person.</span></h1>
+     <p class="claim"><span data-i="claim1">Different strengths.</span><br><span data-i="claim2">Greater possibilities.</span></p>
+     <div class="identity"><b>Hellen Eunice Lanza</b><br><span data-i="role">Digital Marketing Specialist</span></div>
+     <div class="hero-actions"><a class="button primary" href="#work" data-i="explore">Explore my work ↗</a><a class="plain-link" href="#journey" data-i="profile">Professional profile ↓</a></div>
+   </div>
+   <div class="hero-art" id="hero-art">
+     <div class="art-caption"><span data-i="artLabel">A portrait in 81 squares</span><span>9 × 9</span></div>
+     <div class="editorial-art">
+       <div class="sun" aria-hidden="true"></div>
+       <div class="portrait-grid" aria-label="Portrait of Hellen Eunice Lanza integrated in a Sudoku board">
+          <img src="assets/hellen.webp" alt="Hellen Eunice Lanza" width="1254" height="1254">
+          <div class="sudoku-grid" id="hero-grid" aria-hidden="true"></div>
+       </div>
+       <span class="territory t1" data-i="strategy">Strategy</span><span class="territory t2" data-i="creativity">Creativity</span><span class="territory t3" data-i="data">Data</span><span class="territory t4" data-i="technology">Technology</span>
+       <span class="graphic-orbit" aria-hidden="true"></span>
+     </div>
+     <div class="cabinet-art">
+       <div class="cabinet-portrait"><img src="assets/hellen.webp" alt="Hellen Eunice Lanza" width="1254" height="1254"><p data-i="artPhrase">9 numbers.<br>9 disciplines.<br>One mind.</p></div>
+       <div class="cabinet-board" id="cabinet-board" aria-label="Nine discipline objects"></div><div class="drawer"><span>THE SUDOKU MIND</span></div>
+     </div>
+     <div class="connected-art">
+       <div class="connected-board"><div class="connected-photo"><img src="assets/hellen.webp" width="1254" height="1254" alt="Hellen Eunice Lanza"><div class="connected-grid" aria-hidden="true"></div></div><div id="connected-cells" class="connected-cells" aria-label="Select a discipline"></div></div>
+       <div class="connection-caption"><span data-i="connectCaption">Everything is connected.</span><span>01 — 09</span></div>
+     </div>
+     <div class="art-footer"><span>9 NUMBERS · 9 DISCIPLINES</span><span>81 SQUARES · ONE MIND</span></div>
+   </div>
+</section>
+<section class="manifesto section" id="about">
+  <div class="section-label"><span data-i="about">About</span><span>THE MANIFESTO</span></div>
+  <div class="manifesto-inner"><h2 data-i="manifestoLead">I believe the greatest possibilities emerge when different strengths come together.</h2><div class="manifesto-side"><p data-i="manifestoBody">Strategy, creativity, data and technology are not separate worlds. They are complementary disciplines that allow me to see challenges from different perspectives and create more meaningful solutions.</p><div class="four-words"><span data-i="strategy">Strategy</span><span data-i="creativity">Creativity</span><span data-i="data">Data</span><span data-i="technology">Technology</span></div><p data-i="manifestoEnd">Nine disciplines. One mind. Greater possibilities.<br>That's what makes me a Sudoku person.</p></div></div>
+</section>
+<section class="section discipline-section" id="disciplines">
+ <div class="section-label"><span data-i="disciplines">Disciplines</span><span>01—09</span></div>
+ <div class="section-heading"><h2 data-i="nine">Nine disciplines.<br>One mind.</h2><p data-i="nineDesc">Choose a number to explore the skills and tools behind my multidisciplinary approach.</p></div>
+ <div class="discipline-layout"><div id="discipline-grid" class="discipline-grid" aria-label="Choose a discipline"></div><div id="discipline-detail" class="discipline-detail" aria-live="polite"></div></div>
+</section>
+<section class="section connection-section" id="connections">
+ <div class="section-label"><span data-i="connections">The Connections</span><span>36 PAIRS</span></div>
+ <div class="section-heading"><h2 data-i="connectionsTitle">What happens when<br>two strengths meet?</h2><p data-i="connectionsDesc">Select two disciplines to discover a possible professional application. These are conceptual combinations, not claimed project results.</p></div>
+ <div class="connection-layout"><div id="connection-options" class="connection-options"></div><div class="connection-result" id="connection-result" aria-live="polite"></div></div>
+</section>
+<section class="section work-section" id="work">
+ <div class="section-label"><span data-i="projects">Projects</span><span>THE PUZZLES</span></div>
+ <div class="section-heading"><h2 data-i="workTitle">Solving the right<br>problems.</h2><p data-i="workDesc">A selection of projects that bring different disciplines together.</p></div>
+ <article class="project"><a class="project-cover" href="https://helleneunice.github.io/Casa-Tari/" target="_blank" rel="noopener"><span>CASA<br>TARI.</span><small data-i="projectView">VIEW MARKETING HUB ↗</small></a><div class="project-text"><p class="tag" data-i="academic">ACADEMIC CASE STUDY · 2026</p><h3>Casa Tari</h3><p data-i="casaDesc">An integrated digital marketing plan for a concept store of independent Latin American design in Spain. Brand positioning, launch strategy, CRM, social media and measurement in one marketing hub.</p><div class="project-numbers" aria-label="Relevant disciplines">1 <span>2</span> <span>3</span> <span>4</span> <span>6</span> <span>8</span></div><p class="note" data-i="academicNote">Proposed strategy and simulated targets, not commercial results.</p><a class="plain-link" href="https://helleneunice.github.io/Casa-Tari/" target="_blank" rel="noopener" data-i="projectView">View marketing hub ↗</a></div></article>
+</section>
+<section class="section journey" id="journey">
+ <div class="section-label"><span data-i="experience">Experience</span><span>THE ANSWER SHEET</span></div>
+ <div class="section-heading"><h2 data-i="journeyTitle">A mind built<br>to connect.</h2><p data-i="journeyDesc">From journalism and communication to marketing, data and technology.</p></div>
+ <div class="journey-list"><div><strong>2015—2020</strong><span data-i="degree">Journalism + Audiovisual Communication</span></div><div><strong>2020—2021</strong><span data-i="master">Master's in Digital Marketing & Web Analytics</span></div><div><strong>2021—2022</strong><span>MBA</span></div><div><strong>2023</strong><span>Data Science & Machine Learning</span></div><div><strong>2026</strong><span data-i="bootcamp">Digital Marketing Bootcamp · Neoland</span></div></div>
+ <p class="note" data-i="cvNote">CV download and detailed experience will be included after the final content review.</p>
+</section>
+<footer id="contact" class="section contact">
+ <div class="section-label"><span data-i="contact">Contact</span><span>THE MISSING SQUARE</span></div>
+ <div class="contact-inner"><h2 data-i="contactTitle">The next possibility<br>starts here.</h2><a class="contact-square" href="https://github.com/HellenEunice" aria-label="Visit Hellen's GitHub profile">?</a></div>
+ <p data-i="contactDesc">Explore my work and professional projects on GitHub.</p><a class="button secondary" href="https://github.com/HellenEunice" target="_blank" rel="noopener">GitHub ↗</a><div class="footer-line">Hellen Eunice Lanza © 2026 <a href="#main" data-i="top">Back to top ↑</a></div>
+</footer>
+</main>
+<dialog id="welcome" aria-labelledby="welcome-title"><div class="welcome-inner"><span class="wordmark">THE<br>SUDOKU<br>MIND ▦</span><h2 id="welcome-title">Different strengths.<br>Greater possibilities.</h2><p>Choose your language / Elige tu idioma</p><div class="welcome-actions"><button data-choose="en">English <span>↗</span></button><button data-choose="es">Español <span>↗</span></button></div><small>Digital Marketing Portfolio · Hellen Eunice Lanza</small></div></dialog>
+<dialog id="intro" aria-label="Sudoku introduction"><div class="intro-inner"><div class="intro-board" id="intro-board"></div><p data-i="introClaim">Different strengths. Greater possibilities.</p><button id="skip-intro" data-i="skip">Skip intro ↗</button></div></dialog>
+</body></html>
