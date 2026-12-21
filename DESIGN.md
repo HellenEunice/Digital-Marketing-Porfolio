@@ -25,3 +25,6 @@ Hellen selected V01 for refinement. The V04 hero is now the default in the desig
 
 ## Public preview — selected design only
 The public GitHub Pages source shows only the approved V04 editorial direction. The Design Studio toolbar, version switcher, replay control, and alternate prototype markup and initialization are removed. V01–V03 are preserved in earlier Git commits, not exposed to visitors. Future edits will refine the single public-facing portfolio. The bilingual welcome and first-visit intro remain available.
+
+## Personal branding and navigation
+The public header identifies Hellen Eunice Lanza, with a CSS-rendered 3×3 letter H built from seven filled square cells. The butter-yellow center visually joins the two sides. This is an original reimplementation of the requested modular-H idea; the previous logo file was not located. Navigation is intentionally straightforward for recruiters: Sobre mí / Skills / Proyectos / Trayectoria / Contacto; English: About me / Skills / Projects / Career / Contact. The original Sudoku concept remains in the hero. Menu content and anchors are unchanged.
