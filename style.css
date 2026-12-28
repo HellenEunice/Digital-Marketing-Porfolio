@@ -196,3 +196,6 @@ a.case-surface:focus-visible{outline:3px solid var(--yellow);outline-offset:-5px
 
 /* A single published case study keeps its cover compact. More cards restore the grid automatically. */
 .case-grid:has(> .case-card:only-child){grid-template-columns:minmax(0,580px);justify-content:start;margin-inline:0}.case-grid:has(> .case-card:only-child) .case-surface{aspect-ratio:1.55;min-height:290px}@media(max-width:560px){.case-grid:has(> .case-card:only-child) .case-surface{aspect-ratio:1.35;min-height:250px}}
+
+/* HubSpot Academy verified credential */
+.credential-verification{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--ink);font:500 12px/1.35 var(--mono);text-decoration:none;max-width:100%}.credential-verification img{width:clamp(36px,4vw,58px);height:auto;object-fit:contain;flex-shrink:0}.credential-verification span[data-i]{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.credential-verification:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
