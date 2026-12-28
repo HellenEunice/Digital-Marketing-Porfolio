@@ -205,3 +205,7 @@ a.case-surface:focus-visible{outline:3px solid var(--yellow);outline-offset:-5px
 
 /* Compact education credentials: retain legibility, reduce visual weight. */
 .credential-grid{gap:9px}.credential-card{min-height:112px;padding:12px 14px;justify-content:flex-start}.credential-provider{font-size:clamp(23px,2.1vw,32px);margin-bottom:7px;letter-spacing:-.07em}.credential-card h4{font-size:clamp(14px,1.3vw,18px);line-height:1.2;margin-bottom:4px}.credential-kind{font-size:11px;line-height:1.35}.credential-curriculum,.credential-verification{margin-top:7px;font-size:11px;gap:6px;min-height:26px}.credential-verification img{width:36px}@media(max-width:800px){.credential-card{min-height:108px;padding:11px 12px}.credential-provider{font-size:26px}.credential-card h4{font-size:16px}.credential-curriculum,.credential-verification{min-height:32px}}@media(max-width:370px){.credential-grid{gap:7px}.credential-card{padding:9px}.credential-provider{font-size:23px}.credential-card h4{font-size:14px}.credential-verification img{width:28px}}
+
+/* Casa Tari: dedicated editorial project thumbnail. */
+#case-casa-tari .case-photo{height:100%;aspect-ratio:auto;background-image:url('assets/casa-tari-collage.webp');background-position:center;background-size:cover}
+#case-casa-tari .case-surface:before{background:linear-gradient(180deg,rgba(18,26,40,.12) 0%,transparent 23%,transparent 48%,rgba(18,26,40,.24) 64%,rgba(18,26,40,.88) 100%)}
