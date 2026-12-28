@@ -217,10 +217,6 @@ a.case-surface:focus-visible{outline:3px solid var(--yellow);outline-offset:-5px
 #case-creaby .case-surface:before{background:linear-gradient(180deg,rgba(18,26,40,.16),transparent 30%,rgba(18,26,40,.2) 53%,rgba(18,26,40,.94) 100%)}
 @media(max-width:560px){.case-grid:has(> .case-card:nth-child(2):last-child){grid-template-columns:1fr;margin-inline:auto}.case-grid:has(> .case-card:nth-child(2):last-child) .case-surface{aspect-ratio:1.35;min-height:250px}}
 
-/* ProSales Analytics: an editorial visual based on the saved cluster profiles. */
-#case-prosales .case-photo{top:50%;height:100%;aspect-ratio:auto;background-color:#172b3b;background-image:linear-gradient(90deg,rgba(188,233,215,.12) 1px,transparent 1px),linear-gradient(rgba(188,233,215,.12) 1px,transparent 1px);background-size:27px 27px;background-position:center}
-#case-prosales .case-surface:before{background:linear-gradient(180deg,rgba(14,29,39,.2),transparent 25%,rgba(14,29,39,.24) 50%,rgba(14,29,39,.97) 88%)}
-.prosales-chart{position:absolute;top:24%;left:10%;width:80%;height:48%;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border-bottom:1px solid #8cafb0;padding:0 6px}
-.prosales-cluster{display:flex;align-items:end;justify-content:center;gap:4px;height:100%}
-.prosales-cluster i{height:var(--ph);width:28%;min-height:3px;background:var(--pc);opacity:.84;display:block}
-.prosales-cluster i:nth-child(2){opacity:.58}.prosales-cluster i:nth-child(3){opacity:.95}
+/* ProSales Analytics: conceptual specialty grocery collage. */
+#case-prosales .case-photo{top:50%;height:100%;aspect-ratio:auto;background-color:#172b3b;background-image:url('assets/prosales-collage.webp');background-position:center;background-size:cover}
+#case-prosales .case-surface:before{background:linear-gradient(180deg,rgba(18,26,40,.12),transparent 25%,rgba(18,26,40,.15) 48%,rgba(18,26,40,.91) 100%)}
