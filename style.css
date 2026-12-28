@@ -209,3 +209,10 @@ a.case-surface:focus-visible{outline:3px solid var(--yellow);outline-offset:-5px
 /* Casa Tari: dedicated editorial project thumbnail. */
 #case-casa-tari .case-photo{height:100%;aspect-ratio:auto;background-image:url('assets/casa-tari-collage.webp');background-position:center;background-size:cover}
 #case-casa-tari .case-surface:before{background:linear-gradient(180deg,rgba(18,26,40,.12) 0%,transparent 23%,transparent 48%,rgba(18,26,40,.24) 64%,rgba(18,26,40,.88) 100%)}
+
+/* Two published projects, equal editorial cards. */
+.case-grid:has(> .case-card:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr));max-width:1180px;justify-content:start;margin-inline:0}
+.case-grid:has(> .case-card:nth-child(2):last-child) .case-surface{aspect-ratio:1.55;min-height:290px}
+#case-creaby .case-photo{height:100%;aspect-ratio:auto;background-image:url('assets/creaby/cover.webp');background-position:center;background-size:cover}
+#case-creaby .case-surface:before{background:linear-gradient(180deg,rgba(18,26,40,.16),transparent 30%,rgba(18,26,40,.2) 53%,rgba(18,26,40,.94) 100%)}
+@media(max-width:560px){.case-grid:has(> .case-card:nth-child(2):last-child){grid-template-columns:1fr;margin-inline:auto}.case-grid:has(> .case-card:nth-child(2):last-child) .case-surface{aspect-ratio:1.35;min-height:250px}}
